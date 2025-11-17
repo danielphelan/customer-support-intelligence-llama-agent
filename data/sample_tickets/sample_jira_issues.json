@@ -1,0 +1,62 @@
+[
+  {
+    "issue_key": "SUPPORT-1001",
+    "summary": "Dashboard API returns 500 for certain users",
+    "description": "Root cause: Redis cache corruption during authentication system update. Cache invalidation logic not handling edge case where user session expires during page load.",
+    "issue_type": "Bug",
+    "status": "Done",
+    "priority": "Critical",
+    "labels": ["backend", "api", "authentication"],
+    "assignee": "Mike Chen",
+    "created_date": "2024-11-15T11:00:00Z",
+    "updated_date": "2024-11-15T15:00:00Z",
+    "resolved_date": "2024-11-15T15:00:00Z",
+    "resolution": "Implemented proper cache invalidation logic in PR #234. Added retry mechanism for session validation. Deployed to production.",
+    "linked_salesforce_cases": ["SF-10001"]
+  },
+  {
+    "issue_key": "SUPPORT-1002",
+    "summary": "Payment gateway integration timeout issues",
+    "description": "Payment gateway API credentials rotation not handled correctly. System continued using expired credentials leading to timeouts.",
+    "issue_type": "Bug",
+    "status": "Done",
+    "priority": "Critical",
+    "labels": ["payments", "integration", "api"],
+    "assignee": "Sarah Johnson",
+    "created_date": "2024-11-14T09:30:00Z",
+    "updated_date": "2024-11-14T12:00:00Z",
+    "resolved_date": "2024-11-14T12:00:00Z",
+    "resolution": "Implemented automatic credential refresh mechanism. Added monitoring for API credential expiration. PR #235 deployed.",
+    "linked_salesforce_cases": ["SF-10002"]
+  },
+  {
+    "issue_key": "SUPPORT-1003",
+    "summary": "Slow database queries on report generation",
+    "description": "Missing database index on report_data table causing full table scans. Query execution time increased from 500ms to 30+ seconds as data volume grew.",
+    "issue_type": "Performance",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["database", "performance", "reports"],
+    "assignee": "David Lee",
+    "created_date": "2024-11-13T10:00:00Z",
+    "updated_date": "2024-11-13T17:00:00Z",
+    "resolved_date": "2024-11-13T17:00:00Z",
+    "resolution": "Added composite index on (user_id, report_date, status). Query optimization reduced execution time to under 1 second. PR #236.",
+    "linked_salesforce_cases": ["SF-10003"]
+  },
+  {
+    "issue_key": "SUPPORT-1004",
+    "summary": "iOS app crash on launch after v2.5.0 update",
+    "description": "Memory leak in new image caching implementation causing app to crash on launch for users with low available memory.",
+    "issue_type": "Bug",
+    "status": "In Progress",
+    "priority": "Critical",
+    "labels": ["mobile", "ios", "crash"],
+    "assignee": "Emily Rodriguez",
+    "created_date": "2024-11-16T11:30:00Z",
+    "updated_date": "2024-11-16T14:00:00Z",
+    "resolved_date": null,
+    "resolution": null,
+    "linked_salesforce_cases": ["SF-10005"]
+  }
+]

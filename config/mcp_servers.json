@@ -1,0 +1,29 @@
+{
+  "salesforce": {
+    "enabled": true,
+    "type": "salesforce",
+    "auth": "oauth2",
+    "rate_limit_per_minute": 100,
+    "timeout": 30,
+    "retry_attempts": 3,
+    "description": "Salesforce MCP server for Tier 1 support tickets"
+  },
+  "jira": {
+    "enabled": true,
+    "type": "jira",
+    "auth": "api_token",
+    "rate_limit_per_minute": 50,
+    "timeout": 30,
+    "retry_attempts": 3,
+    "description": "JIRA MCP server for Tier 2 engineering issues"
+  },
+  "github": {
+    "enabled": false,
+    "type": "github",
+    "auth": "token",
+    "rate_limit_per_minute": 60,
+    "timeout": 20,
+    "retry_attempts": 2,
+    "description": "GitHub MCP server for code change tracking (optional)"
+  }
+}

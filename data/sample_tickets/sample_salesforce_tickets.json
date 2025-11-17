@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "SF-10001",
+    "subject": "Unable to access dashboard after login",
+    "description": "Customer reports receiving a 404 error when trying to access the main dashboard after successfully logging in. This started happening this morning around 10 AM EST.",
+    "status": "Closed",
+    "priority": "High",
+    "category": "Access Issues",
+    "customer_name": "Acme Corp",
+    "created_date": "2024-11-15T10:30:00Z",
+    "resolved_date": "2024-11-15T14:20:00Z",
+    "resolution": "Issue was caused by cached session data from recent authentication system update. Resolution: Had customer clear browser cache, log out completely, and log back in. Dashboard access restored."
+  },
+  {
+    "case_id": "SF-10002",
+    "subject": "Payment processing failure",
+    "description": "Customer unable to process payments through the portal. Error message: 'Payment gateway timeout'. Affecting multiple users.",
+    "status": "Closed",
+    "priority": "Critical",
+    "category": "Payment Issues",
+    "customer_name": "TechStart Inc",
+    "created_date": "2024-11-14T09:15:00Z",
+    "resolved_date": "2024-11-14T11:45:00Z",
+    "resolution": "Payment gateway API credentials expired. Updated credentials in admin panel. All payments now processing normally."
+  },
+  {
+    "case_id": "SF-10003",
+    "subject": "Report generation taking too long",
+    "description": "Monthly reports that usually take 2-3 minutes are now taking over 30 minutes to generate. Customer needs urgent access to reports for board meeting.",
+    "status": "Closed",
+    "priority": "High",
+    "category": "Performance Issues",
+    "customer_name": "Finance Solutions LLC",
+    "created_date": "2024-11-13T08:00:00Z",
+    "resolved_date": "2024-11-13T16:30:00Z",
+    "resolution": "Database query optimization needed. Engineering team implemented index on report_data table. Report generation time reduced to under 2 minutes."
+  },
+  {
+    "case_id": "SF-10004",
+    "subject": "Email notifications not being received",
+    "description": "Customer not receiving email notifications for new messages and updates. Checked spam folder - nothing there.",
+    "status": "Closed",
+    "priority": "Medium",
+    "category": "Email Issues",
+    "customer_name": "Marketing Pro",
+    "created_date": "2024-11-12T14:20:00Z",
+    "resolved_date": "2024-11-12T15:10:00Z",
+    "resolution": "Email notification settings were disabled in user preferences. Re-enabled notifications. Test email sent and received successfully."
+  },
+  {
+    "case_id": "SF-10005",
+    "subject": "Mobile app crashes on launch",
+    "description": "iOS mobile app crashes immediately upon launch. Customer using iPhone 15 with iOS 17.2. App worked fine until yesterday's update.",
+    "status": "Open",
+    "priority": "High",
+    "category": "Mobile Issues",
+    "customer_name": "Global Consulting",
+    "created_date": "2024-11-16T11:00:00Z",
+    "resolved_date": null,
+    "resolution": null
+  }
+]

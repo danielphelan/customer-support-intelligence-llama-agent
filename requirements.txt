@@ -1,0 +1,74 @@
+# Core Llama Stack and Agent Framework
+llama-stack-client>=0.0.50
+llama-stack>=0.0.50
+
+# LLM Integration
+ollama>=0.4.0
+
+# Vector Database
+qdrant-client>=1.7.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Configuration & Environment
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Jupyter & Notebooks
+jupyter>=1.0.0
+jupyterlab>=4.0.0
+ipykernel>=6.25.0
+ipywidgets>=8.1.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.17.0
+
+# API & Web
+requests>=2.31.0
+httpx>=0.25.0
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# MCP (Model Context Protocol)
+# Note: These may need to be installed separately or from specific repositories
+# mcp-client>=0.1.0
+
+# AWS SDK (for deployment)
+boto3>=1.28.0
+botocore>=1.31.0
+
+# Logging & Monitoring
+loguru>=0.7.0
+python-json-logger>=2.0.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+
+# Code Quality
+black>=23.0.0
+flake8>=6.1.0
+isort>=5.12.0
+mypy>=1.5.0
+
+# Utilities
+tqdm>=4.66.0
+click>=8.1.0
+python-dateutil>=2.8.0
+pytz>=2023.3
+
+# Security
+cryptography>=41.0.0
+
+# Optional: For Salesforce/JIRA integrations
+# simple-salesforce>=1.12.0
+# jira>=3.5.0
+
+# Optional: For GitHub integration
+# PyGithub>=2.1.0

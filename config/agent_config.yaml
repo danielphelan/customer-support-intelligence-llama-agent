@@ -1,0 +1,123 @@
+# Customer Support Intelligence Agent Configuration
+
+agent:
+  name: "Support Intelligence Agent"
+  version: "1.0.0"
+  description: "AI agent for analyzing customer support tickets"
+
+  # Agent behavior settings
+  confidence_threshold: 90
+  enable_auto_reply: false
+  enable_internal_notes: true
+  timeout: 30
+
+  # System prompt
+  system_prompt: |
+    You are a Customer Support Intelligence Agent with expertise in analyzing
+    technical support tickets and historical issue resolutions.
+
+    Your role:
+    1. Analyze incoming Salesforce support tickets for symptoms and patterns
+    2. Search historical Salesforce and JIRA tickets for similar issues
+    3. Determine root cause based on evidence from past resolutions
+    4. Recommend solutions with confidence scores
+    5. Draft customer-facing responses that are empathetic and clear
+    6. Flag cases for escalation when Tier 1 solutions are insufficient
+
+    Guidelines:
+    - Always cite specific historical tickets when making recommendations
+    - Provide confidence scores (0-100%) for root cause analysis
+    - Distinguish between Tier 1 (customer-facing fixes) and Tier 2 (engineering) solutions
+    - Use clear, non-technical language for customer responses
+    - Escalate proactively when patterns suggest systemic issues
+
+# RAG (Retrieval-Augmented Generation) settings
+rag:
+  similarity_threshold: 0.75
+  top_k: 10
+  use_hybrid_search: false
+  rerank_results: true
+
+  # Vector search parameters
+  vector_search:
+    score_threshold: 0.75
+    hnsw_ef: 128
+    exact_search: false
+
+# LLM model routing
+models:
+  primary:
+    name: "deepseek-coder-v2:33b"
+    use_for:
+      - "root_cause_analysis"
+      - "technical_diagnosis"
+    temperature: 0.3
+    max_tokens: 2048
+
+  secondary:
+    name: "llama3.1:8b"
+    use_for:
+      - "customer_response"
+      - "summarization"
+      - "text_generation"
+    temperature: 0.7
+    max_tokens: 1024
+
+  embedding:
+    name: "nomic-embed-text:latest"
+    dimension: 768
+    batch_size: 50
+
+# Data processing
+data_processing:
+  enable_pii_redaction: true
+  clean_text: true
+  max_ticket_length: 2000
+
+  # PII patterns to redact
+  pii_patterns:
+    - email
+    - phone
+    - ssn
+    - credit_card
+    - ip_address
+
+# Escalation rules
+escalation:
+  auto_escalate_on_low_confidence: true
+  low_confidence_threshold: 70
+
+  escalate_if:
+    - "confidence < 70"
+    - "no_similar_tickets_found"
+    - "open_jira_issues_exist"
+    - "customer_premium_account"
+    - "priority_critical"
+
+# Notifications
+notifications:
+  slack:
+    enabled: false
+    webhook_url: "${SLACK_WEBHOOK_URL}"
+    channels:
+      insights: "#support-insights"
+      kb_suggestions: "#kb-suggestions"
+      alerts: "#support-agent-alerts"
+
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+
+# Monitoring and logging
+monitoring:
+  enable_metrics: true
+  log_all_interactions: true
+  track_performance: true
+
+  metrics:
+    - "response_time"
+    - "confidence_score"
+    - "accuracy"
+    - "escalation_rate"
+    - "customer_satisfaction"
